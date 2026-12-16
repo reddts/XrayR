@@ -71,6 +71,28 @@ A Xray backend framework that can easily support many panels.
 curl -fsSLo install.sh https://raw.githubusercontent.com/reddts/XrayR/master/install.sh && sudo bash install.sh
 ```
 
+在线脚本会设置开机自启。首次安装时，按常规步骤配置节点，可用 `sudo XrayR config` 打开配置，完成后运行 `sudo XrayR start`。如果安装前已有配置，脚本会自动启动或重启服务。
+
+### 离线安装（Ubuntu 22.04 / 24.04）
+
+离线包适用于使用 systemd 的 amd64 和 arm64 服务器，安装脚本会自动选择架构。
+
+1. 在能访问 GitHub 的电脑上下载并将压缩包上传到服务器。 [下载 XrayR 0.9.6 离线安装包](https://github.com/reddts/XrayR/releases/download/0.9.6/XrayR-offline-linux-0.9.6.tar.gz)
+2. 在服务器上进入压缩包所在目录，解压并安装。
+
+   ```bash
+   tar -xzf XrayR-offline-linux-0.9.6.tar.gz &&
+     sudo bash XrayR-offline-linux-0.9.6/install.sh
+   ```
+
+3. 首次安装按常规步骤配置面板和节点，完成后启动服务并设置开机自启。
+
+   ```bash
+   sudo systemctl enable --now XrayR.service
+   ```
+
+离线包会保留已有配置和开机自启设置。仅需立即启动时，运行 `sudo systemctl start XrayR.service`。升级已运行的服务后，运行 `sudo systemctl restart XrayR.service` 使新版本生效。
+
 ### 管理脚本中的 BBR 功能
 
 `XrayR.sh` 管理菜单的第 11 项会调用第三方 Linux-NetSpeed 脚本配置 BBR 等 TCP 加速功能。该功能只在手动选择菜单项后运行，不会随 XrayR 安装或启动自动执行，也不是 XrayR 的通讯功能。
