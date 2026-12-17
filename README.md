@@ -77,21 +77,21 @@ curl -fsSLo install.sh https://raw.githubusercontent.com/reddts/XrayR/master/ins
 
 离线包适用于使用 systemd 的 amd64 和 arm64 服务器，安装脚本会自动选择架构。
 
-1. 在能访问 GitHub 的电脑上下载并将压缩包上传到服务器。 [下载 XrayR 0.9.6 离线安装包](https://github.com/reddts/XrayR/releases/download/0.9.6/XrayR-offline-linux-0.9.6.tar.gz)
+1. 在能访问 GitHub 的电脑上下载并将压缩包上传到服务器。 [下载 XrayR 0.9.6 离线安装包（含管理菜单）](https://github.com/reddts/XrayR/releases/download/0.9.6/XrayR-offline-linux-0.9.6-r2.tar.gz)
 2. 在服务器上进入压缩包所在目录，解压并安装。
 
    ```bash
-   tar -xzf XrayR-offline-linux-0.9.6.tar.gz &&
-     sudo bash XrayR-offline-linux-0.9.6/install.sh
+   tar -xzf XrayR-offline-linux-0.9.6-r2.tar.gz &&
+     sudo bash XrayR-offline-linux-0.9.6-r2/install.sh
    ```
 
-3. 首次安装按常规步骤配置面板和节点，完成后启动服务并设置开机自启。
+3. 首次安装按常规步骤配置面板和节点。运行 `sudo xrayr` 或 `sudo XrayR` 打开管理菜单，选 `0` 修改配置。配置完成后启动服务并设置开机自启。
 
    ```bash
    sudo systemctl enable --now XrayR.service
    ```
 
-离线包会保留已有配置和开机自启设置。仅需立即启动时，运行 `sudo systemctl start XrayR.service`。升级已运行的服务后，运行 `sudo systemctl restart XrayR.service` 使新版本生效。
+已使用旧离线包的服务器可以直接安装此修订包，补齐管理命令并保留已有配置和开机自启设置。仅需立即启动时，运行 `sudo xrayr start`。升级已运行的服务后，在管理菜单选 `6` 或运行 `sudo xrayr restart` 使新版本生效。
 
 ### 管理脚本中的 BBR 功能
 
